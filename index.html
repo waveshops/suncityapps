@@ -58,10 +58,31 @@
     background: radial-gradient(circle, rgba(232,145,28,.14) 0%, rgba(232,145,28,0) 62%);
     pointer-events: none;
   }
-  .hero img.logo {
-    width: 120px; height: 120px; border-radius: 28px; object-fit: cover;
-    box-shadow: 0 12px 32px rgba(22,19,14,.14); margin-bottom: 32px;
-    position: relative;
+  .showcase {
+    width: 132px; height: 132px; border-radius: 32px; margin: 0 auto 32px;
+    background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 12px 32px rgba(22,19,14,.14);
+    position: relative; overflow: hidden;
+  }
+  .showcase .icon-anim {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    animation: icon-cycle 9s infinite;
+  }
+  .showcase .icon-anim:nth-child(2) { animation-delay: 3s; }
+  .showcase .icon-anim:nth-child(3) { animation-delay: 6s; }
+  .showcase svg { width: 72px; height: 72px; }
+  @keyframes icon-cycle {
+    0%   { opacity: 0; transform: scale(.55) rotate(-18deg); }
+    7%   { opacity: 1; transform: scale(1) rotate(0deg); }
+    30%  { opacity: 1; transform: scale(1) rotate(0deg); }
+    37%  { opacity: 0; transform: scale(.55) rotate(18deg); }
+    100% { opacity: 0; transform: scale(.55) rotate(18deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .showcase .icon-anim { animation: none; }
+    .showcase .icon-anim:first-child { opacity: 1; }
   }
   .hero h1 {
     font-size: clamp(2rem, 5.2vw, 3.4rem); font-weight: 800; letter-spacing: -.03em;
@@ -165,7 +186,34 @@
 
   <!-- Hero -->
   <div class="wrap hero">
-    <img class="logo" src="logo.jpeg" alt="Sun City Apps">
+    <div class="showcase" aria-hidden="true">
+      <div class="icon-anim">
+        <svg viewBox="0 0 72 72" fill="none" stroke="#16130e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="8" width="32" height="56" rx="7"/>
+          <line x1="30" y1="14" x2="42" y2="14"/>
+          <line x1="31" y1="57" x2="41" y2="57" stroke="#e8911c"/>
+        </svg>
+      </div>
+      <div class="icon-anim">
+        <svg viewBox="0 0 72 72" fill="none" stroke="#16130e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="14" y="12" width="44" height="32" rx="4"/>
+          <path d="M8 54 L14 44 L58 44 L64 54 Z" fill="#e8911c" stroke="none"/>
+          <path d="M8 54 L14 44 L58 44 L64 54 Z"/>
+          <line x1="4" y1="54" x2="68" y2="54"/>
+        </svg>
+      </div>
+      <div class="icon-anim">
+        <svg viewBox="0 0 72 72" fill="none" stroke="#16130e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="60" x2="60" y2="60"/>
+          <line x1="18" y1="60" x2="18" y2="40"/>
+          <line x1="30" y1="60" x2="30" y2="30"/>
+          <line x1="42" y1="60" x2="42" y2="20" stroke="#e8911c"/>
+          <line x1="54" y1="60" x2="54" y2="34"/>
+          <polyline points="14,26 34,16 50,12" stroke="#e8911c"/>
+          <polyline points="44,10 52,11 51,19" stroke="#e8911c"/>
+        </svg>
+      </div>
+    </div>
     <h1>Custom apps and smart automation built for <em>small business growth</em>.</h1>
     <p class="lede">Connect your tools, streamline daily operations, and give customers a smoother experience on web and mobile. Less friction, faster workflows, and systems that scale with you.</p>
     <div class="cta-row">
