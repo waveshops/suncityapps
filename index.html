@@ -1,1 +1,271 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sun City Apps — Custom Software & Automation for Small Business</title>
+<meta name="description" content="Custom apps and smart automation built for small business growth. Connect your tools, streamline daily operations, and give customers a smoother experience on web and mobile.">
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
+<style>
+  :root {
+    --ink: #16130e;
+    --ink-soft: #4d463c;
+    --sun: #e8911c;
+    --sun-deep: #c97a0e;
+    --cream: #fffbF4;
+    --card: #ffffff;
+    --line: #eee3d2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,251,244,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+  .brand span { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: .95rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block; padding: 12px 24px; border-radius: 999px;
+    font-weight: 700; font-size: .95rem; text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-sun { background: var(--sun); color: #fff; box-shadow: 0 4px 14px rgba(232,145,28,.35); }
+  .btn-sun:hover { background: var(--sun-deep); transform: translateY(-1px); }
+  .btn-ghost { border: 2px solid var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+
+  /* Hero */
+  .hero { padding: 96px 0 80px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; top: -340px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,145,28,.14) 0%, rgba(232,145,28,0) 62%);
+    pointer-events: none;
+  }
+  .hero img.logo {
+    width: 120px; height: 120px; border-radius: 28px; object-fit: cover;
+    box-shadow: 0 12px 32px rgba(22,19,14,.14); margin-bottom: 32px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5.2vw, 3.4rem); font-weight: 800; letter-spacing: -.03em;
+    line-height: 1.12; max-width: 780px; margin: 0 auto 24px; position: relative;
+  }
+  .hero h1 em { font-style: normal; color: var(--sun); }
+  .hero p.lede {
+    font-size: clamp(1.02rem, 2vw, 1.2rem); color: var(--ink-soft);
+    max-width: 640px; margin: 0 auto 36px; position: relative;
+  }
+  .hero .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  .kicker {
+    display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--sun-deep); margin-bottom: 12px;
+  }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 14px; }
+  .section-sub { color: var(--ink-soft); max-width: 560px; margin-bottom: 44px; }
+  .center { text-align: center; }
+  .center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* Service cards */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(22,19,14,.08); }
+  .card .icon {
+    width: 46px; height: 46px; border-radius: 12px; margin-bottom: 18px;
+    background: rgba(232,145,28,.12); color: var(--sun-deep);
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+  }
+  .card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+  .card p { font-size: .95rem; color: var(--ink-soft); }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+  .step {
+    border-top: 3px solid var(--sun); padding-top: 24px;
+  }
+  .step .num {
+    font-size: .85rem; font-weight: 800; color: var(--sun-deep);
+    letter-spacing: .1em; display: block; margin-bottom: 10px;
+  }
+  .step h3 { font-size: 1.08rem; margin-bottom: 8px; }
+  .step p { font-size: .95rem; color: var(--ink-soft); }
+
+  /* CTA band */
+  .band {
+    background: var(--ink); color: #fff; border-radius: 24px;
+    padding: 64px 40px; text-align: center; margin-bottom: 72px;
+    position: relative; overflow: hidden;
+  }
+  .band::before {
+    content: ""; position: absolute; bottom: -260px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,145,28,.28) 0%, rgba(232,145,28,0) 60%);
+    pointer-events: none;
+  }
+  .band h2 { color: #fff; position: relative; }
+  .band p { color: rgba(255,255,255,.72); max-width: 520px; margin: 0 auto 30px; position: relative; }
+  .band .btn { position: relative; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 32px 0;
+    color: var(--ink-soft); font-size: .9rem;
+  }
+  .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .foot .brand span { font-size: .95rem; }
+  .foot .brand img { width: 32px; height: 32px; }
+
+  @media (max-width: 800px) {
+    .grid, .steps { grid-template-columns: 1fr; }
+    .nav-links a:not(.btn) { display: none; }
+    .hero { padding: 64px 0 56px; }
+    section { padding: 52px 0; }
+    .band { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="logo.jpeg" alt="Sun City Apps logo">
+      <span>Sun City Apps</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#contact" class="btn btn-sun">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="wrap hero">
+    <img class="logo" src="logo.jpeg" alt="Sun City Apps">
+    <h1>Custom apps and smart automation built for <em>small business growth</em>.</h1>
+    <p class="lede">Connect your tools, streamline daily operations, and give customers a smoother experience on web and mobile. Less friction, faster workflows, and systems that scale with you.</p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-sun">Start a project</a>
+      <a href="#services" class="btn btn-ghost">See what we build</a>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">What we do</span>
+        <h2>Software that works the way your business does</h2>
+        <p class="section-sub">Off-the-shelf tools get you part of the way. We build the rest — tailored to how you actually operate.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">&#9635;</div>
+          <h3>Custom Web Apps</h3>
+          <p>Internal tools, customer portals, and booking or ordering systems built around your exact workflow — not a template.</p>
+        </div>
+        <div class="card">
+          <div class="icon">&#9998;</div>
+          <h3>Mobile-Ready Experiences</h3>
+          <p>Responsive web and mobile apps so customers and staff get a smooth experience on any device, anywhere.</p>
+        </div>
+        <div class="card">
+          <div class="icon">&#9889;</div>
+          <h3>Workflow Automation</h3>
+          <p>Eliminate repetitive manual work — invoicing, follow-ups, data entry, scheduling — so your team focuses on what matters.</p>
+        </div>
+        <div class="card">
+          <div class="icon">&#8635;</div>
+          <h3>Tool Integrations</h3>
+          <p>Connect the software you already use — CRM, payments, email, spreadsheets — into one seamless flow of data.</p>
+        </div>
+        <div class="card">
+          <div class="icon">&#9788;</div>
+          <h3>Customer-Facing Portals</h3>
+          <p>Self-service dashboards where customers can book, pay, track, and message — fewer phone calls, happier customers.</p>
+        </div>
+        <div class="card">
+          <div class="icon">&#9728;</div>
+          <h3>Dashboards &amp; Reporting</h3>
+          <p>See your numbers in one place. Real-time views of sales, operations, and customer activity without spreadsheet wrangling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" style="background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap">
+      <span class="kicker">How it works</span>
+      <h2>From idea to working system in three steps</h2>
+      <p class="section-sub">A straightforward process designed for busy owners — no jargon, no surprises.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Map the workflow</h3>
+          <p>We sit down with you, learn how your business runs today, and pinpoint where time and money leak out.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Build &amp; connect</h3>
+          <p>We develop your app or automation in short cycles, connecting the tools you already rely on as we go.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Launch &amp; scale</h3>
+          <p>You go live with support included. As your business grows, the system grows with it — no rebuilds required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="band">
+        <span class="kicker" style="color: var(--sun);">Let's talk</span>
+        <h2>Ready to spend less time on busywork?</h2>
+        <p>Tell us what's slowing your business down. We'll show you what a custom app or automation could save you — free consultation, no obligation.</p>
+        <a href="mailto:hello@suncityapps.com" class="btn btn-sun">hello@suncityapps.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top">
+      <img src="logo.jpeg" alt="Sun City Apps logo">
+      <span>Sun City Apps</span>
+    </a>
+    <span>&copy; 2026 Sun City Apps. Custom software &amp; automation for small business.</span>
+  </div>
+</footer>
+
+</body>
+</html>
