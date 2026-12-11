@@ -390,8 +390,8 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
       _captcha: 'false', _honey: f._honey.value
     })
   }).then(function (r) { return r.json(); }).then(function () {
-    st.className = 'ok'; st.textContent = "Sent! We'll be in touch soon.";
-    f.reset(); setTimeout(function () { dlg.close(); st.textContent = ''; }, 1800);
+    st.className = 'ok'; st.textContent = "Sent! Redirecting…";
+    setTimeout(function () { location.href = 'thanks.html'; }, 900);
   }).catch(function () {
     st.className = 'err'; st.textContent = "Couldn't send — ";
     var a = document.createElement('a');
