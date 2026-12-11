@@ -157,6 +157,37 @@
   .foot .brand span { font-size: .95rem; }
   .foot .brand img { width: 32px; height: 32px; }
 
+  /* Contact modal */
+  dialog#contactModal {
+    border: none; border-radius: 20px; padding: 0;
+    width: min(92vw, 480px);
+    background: var(--card);
+    box-shadow: 0 24px 60px rgba(22,19,14,.3);
+  }
+  dialog#contactModal::backdrop { background: rgba(22,19,14,.55); backdrop-filter: blur(3px); }
+  .modal-inner { padding: 32px; position: relative; }
+  .modal-inner h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: 6px; }
+  .modal-inner p.sub { font-size: .92rem; color: var(--ink-soft); margin-bottom: 20px; }
+  .modal-inner label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: 5px; }
+  .modal-inner input, .modal-inner textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 10px;
+    font: inherit; font-size: .95rem; background: #fff; margin-bottom: 14px; color: var(--ink);
+  }
+  .modal-inner input:focus, .modal-inner textarea:focus { outline: none; border-color: var(--sun); }
+  .modal-inner textarea { min-height: 110px; resize: vertical; }
+  .modal-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .modal-close {
+    position: absolute; top: 12px; right: 16px; border: none; background: none;
+    font-size: 1.5rem; cursor: pointer; color: var(--ink-soft); line-height: 1;
+  }
+  .modal-mailto { font-size: .85rem; margin-top: 18px; text-align: center; color: var(--ink-soft); }
+  .modal-mailto a { color: var(--sun-deep); font-weight: 700; }
+  #formStatus { font-size: .9rem; font-weight: 600; }
+  #formStatus.ok { color: #2e7d32; }
+  #formStatus.err { color: #c62828; }
+  #formStatus a { color: var(--sun-deep); }
+  .hp { display: none; }
+
   @media (max-width: 800px) {
     .grid, .steps { grid-template-columns: 1fr; }
     .nav-links a:not(.btn) { display: none; }
@@ -177,7 +208,7 @@
     <nav class="nav-links">
       <a href="#services">Services</a>
       <a href="#process">How it works</a>
-      <a href="#contact" class="btn btn-sun">Get in touch</a>
+      <a href="#contact" data-contact class="btn btn-sun">Get in touch</a>
     </nav>
   </div>
 </header>
@@ -217,7 +248,7 @@
     <h1>Custom apps and smart automation built for <em>small business growth</em>.</h1>
     <p class="lede">Connect your tools, streamline daily operations, and give customers a smoother experience on web and mobile. Less friction, faster workflows, and systems that scale with you.</p>
     <div class="cta-row">
-      <a href="#contact" class="btn btn-sun">Start a project</a>
+      <a href="#contact" data-contact class="btn btn-sun">Start a project</a>
       <a href="#services" class="btn btn-ghost">See what we build</a>
     </div>
   </div>
@@ -298,12 +329,34 @@
         <span class="kicker" style="color: var(--sun);">Let's talk</span>
         <h2>Ready to spend less time on busywork?</h2>
         <p>Tell us what's slowing your business down. We'll show you what a custom app or automation could save you — free consultation, no obligation.</p>
-        <a href="mailto:info@suncityapps.com" class="btn btn-sun">info@suncityapps.com</a>
+        <a href="mailto:info@suncityapps.com" data-contact class="btn btn-sun">info@suncityapps.com</a>
       </div>
     </div>
   </section>
 
 </main>
+
+<dialog id="contactModal">
+  <div class="modal-inner">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <h3>Tell us about your project</h3>
+    <p class="sub">We reply within one business day.</p>
+    <form id="contactForm">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" required>
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" required>
+      <label for="cf-msg">What would you like to create, connect, or streamline?</label>
+      <textarea id="cf-msg" name="message" required></textarea>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-sun">Send message</button>
+        <span id="formStatus"></span>
+      </div>
+    </form>
+    <div class="modal-mailto">Prefer your mail app? <a href="mailto:info@suncityapps.com">info@suncityapps.com</a></div>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap foot">
@@ -315,5 +368,39 @@
   </div>
 </footer>
 
+<script>
+var dlg = document.getElementById('contactModal');
+document.querySelectorAll('[data-contact]').forEach(function (b) {
+  b.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+});
+document.getElementById('modalClose').addEventListener('click', function () { dlg.close(); });
+dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+if (location.hash === '#contact' || location.hash === '#quote') dlg.showModal();
+
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, st = document.getElementById('formStatus');
+  st.className = ''; st.textContent = 'Sending…';
+  fetch('https://formsubmit.co/ajax/info@suncityapps.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      name: f.name.value, email: f.email.value, message: f.message.value,
+      _subject: 'New inquiry from suncityapps.com', _template: 'table',
+      _captcha: 'false', _honey: f._honey.value
+    })
+  }).then(function (r) { return r.json(); }).then(function () {
+    st.className = 'ok'; st.textContent = "Sent! We'll be in touch soon.";
+    f.reset(); setTimeout(function () { dlg.close(); st.textContent = ''; }, 1800);
+  }).catch(function () {
+    st.className = 'err'; st.textContent = "Couldn't send — ";
+    var a = document.createElement('a');
+    a.href = 'mailto:info@suncityapps.com?subject=' + encodeURIComponent('Inquiry from ' + f.name.value)
+      + '&body=' + encodeURIComponent(f.message.value + '\n\n— ' + f.name.value + ' (' + f.email.value + ')');
+    a.textContent = 'open your mail app';
+    st.appendChild(a);
+  });
+});
+</script>
 </body>
 </html>
