@@ -965,9 +965,16 @@
     }
     .report-kpis {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
       margin-bottom: 24px;
+    }
+    .kpi-card small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+      margin-top: 3px;
     }
     .kpi-card {
       background: var(--bg);
@@ -1426,18 +1433,27 @@
             <div class="kpi-card">
               <span>Units Sold</span>
               <strong id="rkUnits">16</strong>
+              <small id="rkTx">10 checkout sales</small>
             </div>
             <div class="kpi-card">
               <span>Gross Sales</span>
               <strong id="rkGross">$560.00</strong>
+              <small>100% yours before fees</small>
+            </div>
+            <div class="kpi-card">
+              <span>Card Fees</span>
+              <strong id="rkFees">−$19.24</strong>
+              <small id="rkFeeFormula">2.9% + $0.30 × 10 sales</small>
             </div>
             <div class="kpi-card">
               <span>Your Payout (Net)</span>
-              <strong class="accent" id="rkNet">$539.10</strong>
+              <strong class="accent" id="rkNet">$540.76</strong>
+              <small id="rkNetFormula">$560.00 − $19.24</small>
             </div>
             <div class="kpi-card">
               <span>Unlock Status</span>
               <strong class="sage" id="rkStatus">✓ Unlocked</strong>
+              <small>15+ units milestone</small>
             </div>
           </div>
 
@@ -1819,8 +1835,12 @@
     const SAMPLE_REPORT_DATA = {
       all: {
         units: "16",
+        tx: "10 checkout sales",
         gross: "$560.00",
-        net: "$539.10",
+        fees: "−$19.24",
+        feeFormula: "2.9% + $0.30 × 10 sales",
+        net: "$540.76",
+        netFormula: "$560.00 − $19.24",
         status: "✓ Unlocked",
         bars: [
           { day: "Mon", val: 1, peak: false },
@@ -1842,8 +1862,12 @@
       },
       weekend: {
         units: "11",
+        tx: "6 checkout sales",
         gross: "$385.00",
-        net: "$370.54",
+        fees: "−$12.97",
+        feeFormula: "2.9% + $0.30 × 6 sales",
+        net: "$372.03",
+        netFormula: "$385.00 − $12.97",
         status: "69% of sales",
         bars: [
           { day: "Mon", val: 0, peak: false },
@@ -1872,8 +1896,12 @@
       }
       const d = SAMPLE_REPORT_DATA[mode];
       document.getElementById("rkUnits").textContent = d.units;
+      document.getElementById("rkTx").textContent = d.tx;
       document.getElementById("rkGross").textContent = d.gross;
+      document.getElementById("rkFees").textContent = d.fees;
+      document.getElementById("rkFeeFormula").textContent = d.feeFormula;
       document.getElementById("rkNet").textContent = d.net;
+      document.getElementById("rkNetFormula").textContent = d.netFormula;
       document.getElementById("rkStatus").textContent = d.status;
 
       const maxVal = 5;
