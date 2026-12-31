@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KK2NHGFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShelfLaunch — Test Your Product in a Real Physical Store</title>
+  <link rel="icon" type="image/jpeg" href="../logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --sand: #F2EBE0;
+      --sand-dark: #E6DCCB;
+      --ink: #16241E;
+      --ink-soft: #4F5E57;
+      --accent: #D4552F;
+      --accent-hover: #B94422;
+      --accent-soft: #FCECE6;
+      --gold: #C28E28;
+      --gold-soft: #FBF3DF;
+      --sage: #1E5D45;
+      --sage-soft: #E5F1EB;
+      --border: rgba(22, 36, 30, 0.10);
+      --shadow-sm: 0 2px 10px rgba(22, 36, 30, 0.05);
+      --shadow-md: 0 14px 36px rgba(22, 36, 30, 0.08);
+      --shadow-lg: 0 24px 60px rgba(22, 36, 30, 0.14);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(212, 85, 47, 0.24);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-dark:hover { background: #243830; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: rgba(22, 36, 30, 0.03);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 76px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.6vw, 3.85rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .proof-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+    .proof-item span {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    /* Interactive Shelf Visual Card */
+    .shelf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .shelf-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+    }
+    .live-pill span {
+      width: 6px; height: 6px; border-radius: 50%; background: #4ADE80;
+    }
+    .stage-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--sand);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .stage-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .stage-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .store-display {
+      background: linear-gradient(180deg, #F8F3EA 0%, #EFE6D7 100%);
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      border: 1px solid rgba(22, 36, 30, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .awning {
+      display: flex;
+      height: 16px;
+      margin: -22px -20px 18px;
+      border-bottom: 2px solid rgba(22,36,30,0.08);
+    }
+    .awning span { flex: 1; }
+    .awning span:nth-child(odd) { background: var(--accent); }
+    .awning span:nth-child(even) { background: #FFFDF9; }
+
+    .shelf-visual {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      min-height: 138px;
+      padding: 8px 6px 0;
+    }
+    .product-box {
+      width: 84px;
+      height: 108px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1E332B, #13221C);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(22, 36, 30, 0.22);
+      position: relative;
+      transition: all 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    .product-box.featured {
+      background: linear-gradient(145deg, #D95B34, #B63F1C);
+      transform: translateY(-6px) scale(1.05);
+    }
+    .product-box.gold {
+      background: linear-gradient(145deg, #C7922B, #9D6F16);
+    }
+    .product-box.ghost {
+      background: rgba(22, 36, 30, 0.06);
+      border: 1.5px dashed rgba(22, 36, 30, 0.22);
+      color: var(--ink-soft);
+      box-shadow: none;
+    }
+    .product-box small {
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .product-box strong {
+      font-size: 0.8rem;
+      margin-top: 3px;
+      line-height: 1.15;
+    }
+    .price-sticker {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #FFFDF9;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .wood-plank {
+      height: 14px;
+      background: linear-gradient(180deg, #C69C6D 0%, #A97C50 100%);
+      border-radius: 6px;
+      box-shadow: 0 6px 14px rgba(84, 52, 22, 0.22);
+      margin-top: 2px;
+    }
+
+    .shelf-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .metric-box label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+    .metric-box strong {
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .unlock-bar-wrap {
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .unlock-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .unlock-track {
+      height: 9px;
+      background: var(--sand-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .unlock-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* Section Base */
+    section { padding: 76px 0; }
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+    }
+
+    /* Comparison Strip */
+    .compare-band {
+      background: var(--ink);
+      color: #FAF7F2;
+      padding: 64px 0;
+    }
+    .compare-band .section-kicker { color: #F4A261; }
+    .compare-band .section-head p { color: rgba(250, 247, 242, 0.75); }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .compare-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .compare-card.winner {
+      background: #FAF7F2;
+      color: var(--ink);
+      border-color: transparent;
+      box-shadow: var(--shadow-lg);
+    }
+    .compare-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.12);
+      color: #FAF7F2;
+    }
+    .compare-card.winner .compare-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .compare-card h3 { font-size: 1.35rem; margin-bottom: 6px; }
+    .compare-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .compare-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.92rem;
+    }
+    .compare-card:not(.winner) ul { color: rgba(250, 247, 242, 0.8); }
+    .compare-card ul li::before {
+      content: "•";
+      margin-right: 9px;
+      font-weight: 800;
+    }
+    .compare-card.winner ul li::before {
+      content: "✓";
+      color: var(--sage);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+    .step-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    /* Pricing */
+    .pricing-section { background: var(--sand); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .tier-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tier-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .tier-card.popular {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      left: 26px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .tier-duration {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+    .tier-card h3 { font-size: 1.55rem; margin-bottom: 6px; }
+    .tier-desc { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 18px; }
+    .tier-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-price {
+      font-family: 'Fraunces', serif;
+      font-size: 2.65rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .tier-rate {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .tier-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+      flex: 1;
+      font-size: 0.91rem;
+    }
+    .tier-features li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .tier-features li span.chk {
+      color: var(--sage);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .tier-card .btn { width: 100%; }
+
+    /* Break-even Calculator */
+    .calc-box {
+      margin-top: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .calc-controls label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .calc-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+    .calc-pills {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .calc-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .calc-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .calc-result {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .calc-big {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .calc-sub {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    /* Unlock Path */
+    .unlock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .unlock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .unlock-level {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .lvl-1 { background: var(--sand); color: var(--ink); }
+    .lvl-2 { background: var(--accent-soft); color: var(--accent); }
+    .lvl-3 { background: var(--gold-soft); color: #8A6112; }
+    .unlock-card h3 { font-size: 1.38rem; margin-bottom: 10px; }
+    .unlock-card p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 16px; }
+    .unlock-trigger {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Who it's for */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .audience-card {
+      background: var(--sand);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .audience-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .audience-card p { font-size: 0.9rem; color: var(--ink-soft); }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin-top: 12px;
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+    }
+
+    /* Final CTA Banner */
+    .cta-banner {
+      background: var(--ink);
+      color: #FAF7F2;
+      border-radius: 28px;
+      padding: 52px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 10px; }
+    .cta-banner p { color: rgba(250, 247, 242, 0.78); max-width: 520px; }
+
+    footer {
+      padding: 40px 0 54px;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 26, 22, 0.62);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 24px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 30px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .modal h3 { font-size: 1.6rem; margin-bottom: 6px; }
+    .modal-sub { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 20px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .form-group input, .form-group select {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.93rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .order-summary {
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 8px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .order-summary strong { font-size: 1.35rem; font-family: 'Fraunces', serif; }
+    .receipt-box {
+      text-align: center;
+      padding: 14px 6px;
+    }
+    .receipt-check {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 1.7rem;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      font-weight: 800;
+    }
+    .receipt-code {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--sand);
+      padding: 8px 14px;
+      border-radius: 10px;
+      display: inline-block;
+      margin: 12px 0 18px;
+      font-weight: 700;
+    }
+
+    /* Video Ad Section */
+    .video-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 44px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+    .phone-frame {
+      background: #121B17;
+      padding: 12px;
+      border-radius: 34px;
+      box-shadow: var(--shadow-lg);
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .phone-frame video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 24px;
+      display: block;
+      background: #16241E;
+      object-fit: cover;
+    }
+    .video-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .video-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .spec-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .compare-grid, .pricing-grid, .unlock-grid, .audience-grid, .calc-box, .video-showcase {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .steps-grid, .form-grid { grid-template-columns: 1fr; }
+      .cta-banner { padding: 34px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" id="brandInitial">S</span>
+        <span id="brandName">ShelfLaunch Storefront</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#unlock-path">Unlock More Space</a>
+        <a href="#video-ad">Video Ad</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="btn btn-primary" onclick="openCheckout('30d')">Reserve a Shelf Spot</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span id="heroLocationBadge">Real Physical Storefront · Limited Shelf Spots</span>
+          </div>
+          <h1>Put your product on a <em>real store shelf</em> before going all in.</h1>
+          <p class="hero-sub">
+            Skip the lease, the weekend pop-up setup, and the ad guesswork. Pay a flat test fee to place one product in our physical storefront, keep 100% of your sales, get real shopper proof—and unlock bigger store placement when it sells.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openCheckout('30d')">Reserve Your Spot — From $199</button>
+            <a href="#pricing" class="btn btn-outline">Compare Test Durations</a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-item">
+              <strong>100% of sales yours</strong>
+              <span>Minus standard card fees</span>
+            </div>
+            <div class="proof-item">
+              <strong>Zero lease or staff</strong>
+              <span>We display, tag &amp; ring up</span>
+            </div>
+            <div class="proof-item">
+              <strong>Performance unlocks</strong>
+              <span>Strong sellers expand in-store</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Shelf Card -->
+        <div class="shelf-card">
+          <div class="shelf-card-top">
+            <div class="live-pill"><span></span> In-Store Preview</div>
+            <div class="stage-tabs" role="tablist">
+              <button class="stage-tab active" onclick="setPreviewStage(1, this)">1. Test</button>
+              <button class="stage-tab" onclick="setPreviewStage(2, this)">2. Unlock</button>
+              <button class="stage-tab" onclick="setPreviewStage(3, this)">3. Partner</button>
+            </div>
+          </div>
+
+          <div class="store-display">
+            <div class="awning">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="shelf-visual" id="shelfVisual"></div>
+            <div class="wood-plank"></div>
+          </div>
+
+          <div class="shelf-metrics">
+            <div class="metric-box">
+              <label>Placement</label>
+              <strong id="mPlacement">1 SKU Test</strong>
+            </div>
+            <div class="metric-box">
+              <label>Units Sold</label>
+              <strong class="mono" id="mSold">11 / 15</strong>
+            </div>
+            <div class="metric-box">
+              <label>Revenue Kept</label>
+              <strong class="mono" id="mRev">$385</strong>
+            </div>
+          </div>
+
+          <div class="unlock-bar-wrap">
+            <div class="unlock-bar-head">
+              <span id="unlockLabel">Unlocking: Multi-SKU Brand Shelf</span>
+              <span class="mono" id="unlockPct">73%</span>
+            </div>
+            <div class="unlock-track">
+              <div class="unlock-fill" id="unlockFill" style="width: 73%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Band -->
+    <section class="compare-band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Market Proof Without the Risk</div>
+          <h2>Why smart founders test on a real shelf first</h2>
+          <p>Before ordering 1,000 units or signing a retail lease, find out if real walk-in shoppers pick your product up and pay full price.</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card winner">
+            <span class="compare-tag">Lowest-Risk Market Proof</span>
+            <h3>Physical Storefront Test</h3>
+            <div class="compare-price">$199 – $799</div>
+            <ul>
+              <li>Live on a real shelf in days—no staffing needed</li>
+              <li>Keep 100% of sales (minus card processing)</li>
+              <li>Real shopper feedback &amp; weekly sell-through numbers</li>
+              <li>Hit the target &amp; unlock permanent store opportunities</li>
+            </ul>
+          </div>
+          <div class="compare-card">
+            <span class="compare-tag">High Effort</span>
+            <h3>Weekend Pop-Up Booth</h3>
+            <div class="compare-price">$600+ / weekend</div>
+            <ul>
+              <li>Booth fee, tent, tables, travel &amp; signage costs</li>
+              <li>Gives up your entire weekend to work the booth</li>
+              <li>One rainy afternoon ruins the whole test</li>
+              <li>Starts back at zero on Monday morning</li>
+            </ul>
+          </div>
+          <div class="compare-card">
+            <span class="compare-tag">High Burn</span>
+            <h3>Online Ads &amp; Blind Inventory</h3>
+            <div class="compare-price">$2,000+ upfront</div>
+            <ul>
+              <li>Expensive clicks with no guarantee of buyer intent</li>
+              <li>No physical touch, smell, or packaging feedback</li>
+              <li>Easy to over-order before proving real demand</li>
+              <li>Zero retail credibility for future wholesale pitches</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">How It Works</div>
+          <h2>From idea to real store shelf in 4 simple steps</h2>
+          <p>Built for solo founders, makers, and small brands who want real-world retail validation without jumping through corporate buyer hoops.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Pick Your Test Window</h3>
+            <p>Choose a 14-day, 30-day, or 90-day shelf slot and pay online to lock in your product's spot.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Drop Off or Ship Stock</h3>
+            <p>Send 10–25 retail-ready units with your target retail price and a short brand story blurb.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>We Merchandise &amp; Sell</h3>
+            <p>Our team displays your product with a clean price tag and story card, handles checkout, and tracks every sale.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Get Proof &amp; Unlock More</h3>
+            <p>Collect your payout + sell-through report. If your product sells well, unlock multi-SKU shelf space or ongoing store placement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Transparent Flat-Fee Pricing</div>
+          <h2>Choose how long you want to test</h2>
+          <p>Longer test windows give you a lower daily rate and capture multiple weekends and payday cycles. Every tier lets you keep 100% of your sales (minus standard card fees).</p>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid"></div>
+
+        <!-- Break-Even Calculator -->
+        <div class="calc-box">
+          <div class="calc-controls">
+            <label for="priceSlider">
+              <span>Your Product's Retail Price</span>
+              <span class="mono" id="sliderVal">$35</span>
+            </label>
+            <input type="range" id="priceSlider" min="10" max="150" step="5" value="35" />
+            <div class="calc-pills" id="calcPills"></div>
+          </div>
+          <div class="calc-result">
+            <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:4px;">Break-Even Snapshot</div>
+            <div class="calc-big" id="breakEvenUnits">6 units to break even</div>
+            <p class="calc-sub" id="breakEvenNote">Sell 15 units at $35 and you take home ~$509 after card fees—covering your spot and proving retail demand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unlock Path -->
+    <section id="unlock-path">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Built to Grow With You</div>
+          <h2>One winning product unlocks the rest of the store</h2>
+          <p>This isn't a dead-end rental. We're actively looking for standout local and indie products our shoppers love—your test run is your audition.</p>
+        </div>
+        <div class="unlock-grid">
+          <div class="unlock-card">
+            <span class="unlock-level lvl-1">STAGE 1 · ENTRY</span>
+            <h3>Single-SKU Shelf Test</h3>
+            <p>Start with one hero product on a real retail shelf. Test your pricing, packaging, and real-world buyer reaction with low upfront cost.</p>
+            <div class="unlock-trigger">Starts at $199 for 14 days · No wholesale minimums</div>
+          </div>
+          <div class="unlock-card">
+            <span class="unlock-level lvl-2">STAGE 2 · UNLOCKED</span>
+            <h3>Multi-SKU Brand Feature</h3>
+            <p>Expand from 1 product to up to 5 SKUs, upgrade to eye-level placement, and get a dedicated branded shelf talker card.</p>
+            <div class="unlock-trigger">Unlocks when you sell 15+ units in 30 days (or 70%+ sell-through)</div>
+          </div>
+          <div class="unlock-card">
+            <span class="unlock-level lvl-3">STAGE 3 · PARTNER</span>
+            <h3>Permanent Storefront Partner</h3>
+            <p>Graduate into an ongoing wholesale or preferred consignment partnership with front-of-store endcaps, window features, and reorder priority.</p>
+            <div class="unlock-trigger">Unlocks after 2 consecutive strong months in-store</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who It's For -->
+    <section style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Who It's For</div>
+          <h2>Made for builders who want real-world answers</h2>
+        </div>
+        <div class="audience-grid">
+          <div class="audience-card">
+            <h3>First-Time Entrepreneurs</h3>
+            <p>Get your very first physical retail placement without needing a sales rep, a pitch deck, or a 500-unit wholesale order.</p>
+          </div>
+          <div class="audience-card">
+            <h3>Online &amp; Etsy Makers</h3>
+            <p>Already selling online? See how your bestseller converts with walk-in shoppers who can pick it up, feel the quality, and buy on impulse.</p>
+          </div>
+          <div class="audience-card">
+            <h3>Brands Testing a New SKU</h3>
+            <p>Validate a new scent, flavor, color, or price point in a real store before committing to a large manufacturing run.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Ad Preview & Download -->
+    <section id="video-ad" style="padding-top: 20px;">
+      <div class="container">
+        <div class="video-showcase">
+          <div class="phone-frame">
+            <video src="./storefront-test-ad-9x16.mp4" controls playsinline muted loop preload="metadata"></video>
+          </div>
+          <div>
+            <div class="section-kicker">9:16 Vertical Promo Video</div>
+            <h2 style="font-size: clamp(1.75rem, 3vw, 2.4rem); margin-bottom: 12px;">Watch &amp; Download the Animated Ad</h2>
+            <p style="color: var(--ink-soft); font-size: 1rem; max-width: 520px;">
+              Ready to post on TikTok, Instagram Reels, or YouTube Shorts. Rendered in vertical iPhone format with no audio track so you can layer your own trending sound directly in the app.
+            </p>
+            <div class="video-specs">
+              <span class="spec-chip">1080 × 1920 (9:16)</span>
+              <span class="spec-chip">12s · 30 fps</span>
+              <span class="spec-chip">Silent MP4</span>
+            </div>
+            <div class="video-actions">
+              <a class="btn btn-primary" href="./storefront-test-ad-9x16.mp4" download="storefront-test-ad-9x16.mp4">Download Video Ad (MP4)</a>
+              <a class="btn btn-outline" href="./storefront-test-ad-9x16.mp4" target="_blank" rel="noopener">Open Direct MP4 Link</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Questions</div>
+          <h2>Everything you need to know</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I get paid when my product sells?</summary>
+            <p>You keep 100% of your retail sales minus standard card processing fees (2.9% + 30¢). Payouts are sent via direct deposit, Venmo, or Zelle at the end of a 14-day test, or bi-weekly for 30-day and 90-day runs.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How many units should I send for my first test?</summary>
+            <p>We recommend 10–25 retail-ready units so the shelf looks full and inviting. If you sell out early, we notify you right away so you can restock at no extra shelf fee during your active window.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens to unsold inventory when my test ends?</summary>
+            <p>You can pick up any remaining units in-store, have us ship them back to you (at actual shipping cost), or extend your shelf run if you want more time.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What kinds of products are a good fit?</summary>
+            <p>Packaged consumer goods, gifts, accessories, home goods, self-care, stationery, apparel accessories, pet products, and specialty shelf-stable items. We do a quick 24-hour review after booking—if a product isn't a fit for the store, we refund 100% immediately.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does unlocking bigger storefront opportunities work?</summary>
+            <p>Every test is tracked by sell-through rate and shopper interest. Hit the milestone (15+ units sold in 30 days or 70%+ sell-through of your starter batch) and you automatically qualify for multi-SKU shelf expansion and preferred ongoing store terms.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section style="padding-top: 10px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready for real-world market proof?</h2>
+            <p>Lock in a 14-day, 30-day, or 90-day shelf spot today. Test your product in front of real shoppers and earn your way into permanent store space.</p>
+          </div>
+          <button class="btn btn-primary" style="padding: 15px 28px; font-size: 1rem;" onclick="openCheckout('30d')">Reserve Your Shelf Spot</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div id="footerBrand">© 2026 ShelfLaunch Storefront. All rights reserved.</div>
+      <div>Questions before booking? Email <a id="footerEmail" href="mailto:hello@example.com" style="color:var(--ink); font-weight:700;">hello@example.com</a></div>
+    </div>
+  </footer>
+
+  <!-- Checkout / Reservation Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" onclick="closeCheckout()" aria-label="Close">×</button>
+      <div id="checkoutFormWrap">
+        <h3 id="modalTitle">Reserve Your Shelf Spot</h3>
+        <p class="modal-sub">Lock in your test window. We confirm shelf placement within 24 hours—100% refunded if your product isn't a fit.</p>
+        <form id="reservationForm" onsubmit="handleReservation(event)">
+          <div class="form-group">
+            <label for="fTier">Test Duration &amp; Price</label>
+            <select id="fTier" onchange="syncOrderSummary()"></select>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fBrand">Brand / Business Name</label>
+              <input id="fBrand" type="text" required placeholder="e.g. Oak &amp; Ember Goods" />
+            </div>
+            <div class="form-group">
+              <label for="fProduct">Product Name (1 SKU)</label>
+              <input id="fProduct" type="text" required placeholder="e.g. Cedar Soy Candle 8oz" />
+            </div>
+            <div class="form-group">
+              <label for="fPrice">Target Retail Price ($)</label>
+              <input id="fPrice" type="number" min="5" max="1000" required value="35" />
+            </div>
+            <div class="form-group">
+              <label for="fUnits">Starter Batch Size</label>
+              <select id="fUnits">
+                <option value="10-15 units">10–15 units</option>
+                <option value="16-25 units" selected>16–25 units</option>
+                <option value="26+ units">26+ units</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fEmail">Your Email</label>
+              <input id="fEmail" type="email" required placeholder="founder@yourbrand.com" />
+            </div>
+            <div class="form-group">
+              <label for="fStart">Preferred Start Date</label>
+              <input id="fStart" type="date" required />
+            </div>
+            <div class="form-group full">
+              <label for="fLink">Product Link or Instagram (optional)</label>
+              <input id="fLink" type="text" placeholder="https://yourstore.com or @yourbrand" />
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <div>
+              <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft);" id="sumTierName">Full Run · 30 Days</div>
+              <div style="font-size:0.82rem; color:var(--ink-soft);">Keep 100% of sales (minus card fees)</div>
+            </div>
+            <strong id="sumPrice">$349</strong>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;" id="submitBtn">Continue to Payment — $349</button>
+        </form>
+      </div>
+
+      <div id="checkoutReceiptWrap" class="receipt-box" style="display:none;">
+        <div class="receipt-check">✓</div>
+        <h3>Shelf Spot Reserved</h3>
+        <p style="color:var(--ink-soft); font-size:0.93rem; margin-top:6px;" id="receiptMsg"></p>
+        <div class="receipt-code" id="receiptCode">SPOT-4821</div>
+        <p style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:20px;">
+          Next step: we'll email drop-off/shipping instructions and your shelf launch date within 24 hours.
+        </p>
+        <button class="btn btn-dark" onclick="closeCheckout()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EASY STORE CONFIGURATION — Edit your store name, prices & Stripe links here
+    // =========================================================================
+    const STORE_CONFIG = {
+      storeName: "ShelfLaunch Storefront",
+      storeInitial: "S",
+      locationBadge: "Real Physical Storefront · Limited Shelf Spots",
+      contactEmail: "hello@yourstorefront.com",
+      tiers: [
+        {
+          id: "14d",
+          name: "Quick Test",
+          duration: "14 Days",
+          days: 14,
+          price: 199,
+          popular: false,
+          desc: "Fast, low-risk market proof for a single product before investing more.",
+          stripeUrl: "", // Paste your Stripe Payment Link here to redirect straight to live checkout
+          features: [
+            "1 product (1 SKU) placed on a real store shelf",
+            "Printed price tag + QR brand story card",
+            "Keep 100% of sales (minus standard card fees)",
+            "End-of-test sell-through & shopper feedback summary"
+          ]
+        },
+        {
+          id: "30d",
+          name: "Full Run",
+          duration: "30 Days",
+          days: 30,
+          price: 349,
+          popular: true,
+          desc: "Captures 4 full weekends + payday cycles and unlocks store expansion.",
+          stripeUrl: "", // Paste your Stripe Payment Link here
+          features: [
+            "1 product (1 SKU) for a full 30-day retail cycle",
+            "Prime shelf placement + custom brand story card",
+            "Keep 100% of sales (minus standard card fees)",
+            "Weekly sales report + real shopper reactions",
+            "Unlocks Multi-SKU Shelf Upgrade at 15+ units sold"
+          ]
+        },
+        {
+          id: "90d",
+          name: "Retail Launch",
+          duration: "90 Days",
+          days: 90,
+          price: 799,
+          popular: false,
+          desc: "Best daily rate for serious brands building into permanent retail.",
+          stripeUrl: "", // Paste your Stripe Payment Link here
+          features: [
+            "Up to 2 SKUs in eye-level featured placement",
+            "Best value: under $9/day for real storefront access",
+            "Keep 100% of sales (minus standard card fees)",
+            "Bi-weekly sell-through + pricing & display coaching",
+            "Fast-track review for permanent wholesale / partner terms"
+          ]
+        }
+      ]
+    };
+
+    // Hydrate brand config
+    document.getElementById("brandName").textContent = STORE_CONFIG.storeName;
+    document.getElementById("brandInitial").textContent = STORE_CONFIG.storeInitial;
+    document.getElementById("heroLocationBadge").textContent = STORE_CONFIG.locationBadge;
+    document.getElementById("footerBrand").textContent = `© ${new Date().getFullYear()} ${STORE_CONFIG.storeName}. All rights reserved.`;
+    const emailEl = document.getElementById("footerEmail");
+    emailEl.textContent = STORE_CONFIG.contactEmail;
+    emailEl.href = `mailto:${STORE_CONFIG.contactEmail}`;
+
+    // Render Pricing Cards
+    const pricingGrid = document.getElementById("pricingGrid");
+    STORE_CONFIG.tiers.forEach(t => {
+      const perDay = (t.price / t.days).toFixed(2);
+      const card = document.createElement("div");
+      card.className = `tier-card${t.popular ? " popular" : ""}`;
+      card.innerHTML = `
+        ${t.popular ? '<span class="popular-badge">Most Popular</span>' : ''}
+        <span class="tier-duration">${t.duration}</span>
+        <h3>${t.name}</h3>
+        <p class="tier-desc">${t.desc}</p>
+        <div class="tier-price-row">
+          <span class="tier-price">$${t.price}</span>
+          <span class="tier-rate">~$${perDay}/day</span>
+        </div>
+        <ul class="tier-features">
+          ${t.features.map(f => `<li><span class="chk">✓</span><span>${f}</span></li>`).join("")}
+        </ul>
+        <button class="btn ${t.popular ? "btn-primary" : "btn-dark"}" onclick="openCheckout('${t.id}')">Reserve ${t.duration} Spot</button>
+      `;
+      pricingGrid.appendChild(card);
+    });
+
+    // Interactive Hero Shelf Preview
+    const PREVIEW_STAGES = {
+      1: {
+        placement: "1 SKU Test",
+        sold: "11 / 15",
+        rev: "$385",
+        label: "Unlocking: Multi-SKU Brand Shelf",
+        pct: "73%",
+        boxes: [
+          { cls: "ghost", small: "Open", title: "Locked Slot" },
+          { cls: "featured", small: "Your SKU", title: "Hero Product", price: "$35" },
+          { cls: "ghost", small: "Open", title: "Locked Slot" }
+        ]
+      },
+      2: {
+        placement: "3–5 SKU Shelf",
+        sold: "24 Sold",
+        rev: "$840",
+        label: "Unlocked! Multi-SKU Feature Active",
+        pct: "100%",
+        boxes: [
+          { cls: "", small: "SKU 2", title: "Variant B", price: "$35" },
+          { cls: "featured", small: "Bestseller", title: "Hero Product", price: "$35" },
+          { cls: "", small: "SKU 3", title: "Gift Set", price: "$58" }
+        ]
+      },
+      3: {
+        placement: "Store Partner",
+        sold: "68+ / mo",
+        rev: "$2,380",
+        label: "Permanent Endcap & Reorder Partner",
+        pct: "100%",
+        boxes: [
+          { cls: "gold", small: "Endcap", title: "Full Line", price: "$28" },
+          { cls: "featured", small: "Featured", title: "Hero Product", price: "$35" },
+          { cls: "gold", small: "Window", title: "Bundle Box", price: "$65" }
+        ]
+      }
+    };
+
+    function setPreviewStage(num, btn) {
+      document.querySelectorAll(".stage-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const s = PREVIEW_STAGES[num];
+      document.getElementById("mPlacement").textContent = s.placement;
+      document.getElementById("mSold").textContent = s.sold;
+      document.getElementById("mRev").textContent = s.rev;
+      document.getElementById("unlockLabel").textContent = s.label;
+      document.getElementById("unlockPct").textContent = s.pct;
+      document.getElementById("unlockFill").style.width = s.pct;
+      const visual = document.getElementById("shelfVisual");
+      visual.innerHTML = s.boxes.map(b => `
+        <div class="product-box ${b.cls}">
+          ${b.price ? `<span class="price-sticker">${b.price}</span>` : ""}
+          <small>${b.small}</small>
+          <strong>${b.title}</strong>
+        </div>
+      `).join("");
+    }
+    setPreviewStage(1);
+
+    // Break-even Calculator
+    let activeCalcTier = STORE_CONFIG.tiers[0];
+    const calcPills = document.getElementById("calcPills");
+    STORE_CONFIG.tiers.forEach((t, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `calc-pill${idx === 0 ? " active" : ""}`;
+      btn.textContent = `${t.duration} ($${t.price})`;
+      btn.onclick = () => {
+        activeCalcTier = t;
+        document.querySelectorAll(".calc-pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        updateCalc();
+      };
+      calcPills.appendChild(btn);
+    });
+
+    const priceSlider = document.getElementById("priceSlider");
+    function updateCalc() {
+      const p = Number(priceSlider.value);
+      document.getElementById("sliderVal").textContent = `$${p}`;
+      const netPerUnit = p * (1 - 0.029) - 0.30;
+      const units = Math.max(1, Math.ceil(activeCalcTier.price / netPerUnit));
+      const takeHome15 = Math.round(15 * netPerUnit);
+      document.getElementById("breakEvenUnits").textContent = `${units} ${units === 1 ? "unit" : "units"} to break even`;
+      document.getElementById("breakEvenNote").textContent =
+        `At $${p} retail on the ${activeCalcTier.duration} tier ($${activeCalcTier.price}), selling 15 units puts ~$${takeHome15} back in your pocket after card fees.`;
+    }
+    priceSlider.addEventListener("input", updateCalc);
+    updateCalc();
+
+    // Populate modal tier dropdown & default date
+    const fTier = document.getElementById("fTier");
+    STORE_CONFIG.tiers.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = `${t.name} — ${t.duration} ($${t.price})`;
+      fTier.appendChild(opt);
+    });
+    const nextWeek = new Date(Date.now() + 7 * 86400000).toISOString().split("T")[0];
+    document.getElementById("fStart").value = nextWeek;
+
+    function syncOrderSummary() {
+      const tier = STORE_CONFIG.tiers.find(t => t.id === fTier.value) || STORE_CONFIG.tiers[1];
+      document.getElementById("sumTierName").textContent = `${tier.name} · ${tier.duration}`;
+      document.getElementById("sumPrice").textContent = `$${tier.price}`;
+      document.getElementById("submitBtn").textContent = tier.stripeUrl
+        ? `Pay $${tier.price} with Stripe`
+        : `Reserve Spot — $${tier.price}`;
+    }
+
+    function openCheckout(tierId) {
+      fTier.value = tierId || "30d";
+      syncOrderSummary();
+      document.getElementById("checkoutFormWrap").style.display = "block";
+      document.getElementById("checkoutReceiptWrap").style.display = "none";
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    document.getElementById("checkoutModal").addEventListener("click", (e) => {
+      if (e.target.id === "checkoutModal") closeCheckout();
+    });
+
+    function handleReservation(e) {
+      e.preventDefault();
+      const tier = STORE_CONFIG.tiers.find(t => t.id === fTier.value);
+      const brand = document.getElementById("fBrand").value.trim();
+      const product = document.getElementById("fProduct").value.trim();
+      const email = document.getElementById("fEmail").value.trim();
+
+      if (tier && tier.stripeUrl) {
+        const sep = tier.stripeUrl.includes("?") ? "&" : "?";
+        window.open(`${tier.stripeUrl}${sep}prefilled_email=${encodeURIComponent(email)}`, "_blank");
+      }
+
+      const code = "SPOT-" + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("receiptCode").textContent = code;
+      document.getElementById("receiptMsg").textContent =
+        `${brand}'s "${product}" is queued for the ${tier.name} (${tier.duration} · $${tier.price}). Confirmation sent to ${email}.`;
+      document.getElementById("checkoutFormWrap").style.display = "none";
+      document.getElementById("checkoutReceiptWrap").style.display = "block";
+    }
+  </script>
+</body>
+</html>
