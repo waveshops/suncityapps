@@ -1326,7 +1326,7 @@
           <div class="step-card">
             <div class="step-num">01</div>
             <h3>Pick Your Test Window</h3>
-            <p>Choose a 14-day, 30-day, or 90-day shelf slot and pay online to lock in your product's spot.</p>
+            <p>Choose a 14-day, 30-day, or 90-day shelf slot and pay online. Please allow up to 1 week for us to determine whether your item can be used at this time—if not, you receive a full refund.</p>
           </div>
           <div class="step-card">
             <div class="step-num">02</div>
@@ -1562,7 +1562,7 @@
           </details>
           <details class="faq-item">
             <summary>What kinds of products are a good fit?</summary>
-            <p>Packaged consumer goods, gifts, accessories, home goods, self-care, stationery, apparel accessories, pet products, and specialty shelf-stable items. We do a quick 24-hour review after booking—if a product isn't a fit for the store, we refund 100% immediately.</p>
+            <p>Packaged consumer goods, gifts, accessories, home goods, self-care, stationery, apparel accessories, pet products, and specialty shelf-stable items. After booking, we need up to 1 week to determine whether your item can be used at this time—if not, you will receive a full 100% refund.</p>
           </details>
           <details class="faq-item">
             <summary>How does unlocking bigger storefront opportunities work?</summary>
@@ -1599,7 +1599,7 @@
       <button class="modal-close" onclick="closeCheckout()" aria-label="Close">×</button>
       <div id="checkoutFormWrap">
         <h3 id="modalTitle">Reserve Your Shelf Spot</h3>
-        <p class="modal-sub">Lock in your test window. We confirm shelf placement within 24 hours—100% refunded if your product isn't a fit.</p>
+        <p class="modal-sub">Lock in your test window. Please allow up to 1 week for us to determine whether your item can be used at this time—if not, you will receive a full refund.</p>
         <form id="reservationForm" onsubmit="handleReservation(event)">
           <input type="text" id="fHoney" name="_honey" style="display:none;" tabindex="-1" autocomplete="off" />
           <div class="form-group">
@@ -1664,7 +1664,7 @@
         <p style="color:var(--ink-soft); font-size:0.93rem; margin-top:6px;" id="receiptMsg"></p>
         <div class="receipt-code" id="receiptCode">SCS-4821</div>
         <p style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:20px;" id="receiptNext">
-          Next step: we'll email your payment link, drop-off/shipping instructions, and shelf launch date within 24 hours.
+          Next step: please allow up to 1 week for us to determine whether your item can be used at this time (with a full refund if not), then we'll email your drop-off/shipping instructions and shelf launch date.
         </p>
         <div id="stripeRedirectBtnWrap" style="margin-bottom:14px; display:none;">
           <a id="stripeDirectLink" class="btn btn-primary" href="#" style="width:100%;">Complete Payment with Stripe</a>
@@ -2066,7 +2066,7 @@
       document.getElementById("receiptMsg").textContent =
         `${brand}'s "${product}" is reserved for the ${tier.name} (${tier.duration} · $${tier.price}).`;
       document.getElementById("receiptNext").textContent =
-        `We sent your reservation to Sun City Storefront (${STORE_CONFIG.contactEmail}). You'll receive your payment link and drop-off instructions within 24 hours.`;
+        `We sent your reservation to Sun City Storefront (${STORE_CONFIG.contactEmail}). Please allow up to 1 week for us to determine whether your item can be used at this time—if not, any payment is refunded in full.`;
       document.getElementById("stripeRedirectBtnWrap").style.display = "none";
       document.getElementById("checkoutFormWrap").style.display = "none";
       document.getElementById("checkoutReceiptWrap").style.display = "block";
