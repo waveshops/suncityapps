@@ -1029,7 +1029,7 @@
           </div>
           <h1>Put your product on a <em>real store shelf</em> before going all in.</h1>
           <p class="hero-sub">
-            Skip the lease, the weekend pop-up setup, and the ad guesswork. Pay a flat test fee to place one product in our physical storefront, keep 100% of your sales, get real shopper proof—and unlock bigger store placement when it sells.
+            Skip the lease, the weekend pop-up setup, and the ad guesswork. Pay a flat test fee to place one product in our physical California storefront, keep 100% of your sales, get real shopper proof—and unlock bigger store placement when it sells.
           </p>
           <div class="hero-actions">
             <button class="btn btn-primary" onclick="openCheckout('30d')">Reserve Your Spot — From $199</button>
@@ -1430,7 +1430,7 @@
     const STORE_CONFIG = {
       storeName: "Sun City Storefront",
       storeInitial: "S",
-      locationBadge: "Sun City Storefront · Physical Retail Shelf Spots",
+      locationBadge: "California Physical Storefront · Limited Shelf Spots",
       contactEmail: "info@suncityapps.com",
       reservationEndpoint: "https://formsubmit.co/ajax/info@suncityapps.com",
       tiers: [
@@ -1491,7 +1491,7 @@
     document.getElementById("brandName").textContent = STORE_CONFIG.storeName;
     document.getElementById("brandInitial").textContent = STORE_CONFIG.storeInitial;
     document.getElementById("heroLocationBadge").textContent = STORE_CONFIG.locationBadge;
-    document.getElementById("footerBrand").textContent = `© ${new Date().getFullYear()} ${STORE_CONFIG.storeName}. All rights reserved.`;
+    document.getElementById("footerBrand").textContent = `© ${new Date().getFullYear()} ${STORE_CONFIG.storeName} · California. All rights reserved.`;
     const emailEl = document.getElementById("footerEmail");
     emailEl.textContent = STORE_CONFIG.contactEmail;
     emailEl.href = `mailto:${STORE_CONFIG.contactEmail}`;
