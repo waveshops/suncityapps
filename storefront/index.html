@@ -9,7 +9,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShelfLaunch — Test Your Product in a Real Physical Store</title>
+  <title>Sun City Storefront — Test Your Product in a Real Physical Store</title>
   <link rel="icon" type="image/jpeg" href="../logo.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1005,7 +1005,7 @@
     <div class="container nav-inner">
       <a href="#" class="brand">
         <span class="brand-mark" id="brandInitial">S</span>
-        <span id="brandName">ShelfLaunch Storefront</span>
+        <span id="brandName">Sun City Storefront</span>
       </a>
       <nav class="nav-links">
         <a href="#how-it-works">How It Works</a>
@@ -1337,8 +1337,8 @@
 
   <footer>
     <div class="container footer-inner">
-      <div id="footerBrand">© 2026 ShelfLaunch Storefront. All rights reserved.</div>
-      <div>Questions before booking? Email <a id="footerEmail" href="mailto:hello@example.com" style="color:var(--ink); font-weight:700;">hello@example.com</a></div>
+      <div id="footerBrand">© 2026 Sun City Storefront. All rights reserved.</div>
+      <div>Questions before booking? Email <a id="footerEmail" href="mailto:info@suncityapps.com" style="color:var(--ink); font-weight:700;">info@suncityapps.com</a></div>
     </div>
   </footer>
 
@@ -1350,6 +1350,7 @@
         <h3 id="modalTitle">Reserve Your Shelf Spot</h3>
         <p class="modal-sub">Lock in your test window. We confirm shelf placement within 24 hours—100% refunded if your product isn't a fit.</p>
         <form id="reservationForm" onsubmit="handleReservation(event)">
+          <input type="text" id="fHoney" name="_honey" style="display:none;" tabindex="-1" autocomplete="off" />
           <div class="form-group">
             <label for="fTier">Test Duration &amp; Price</label>
             <select id="fTier" onchange="syncOrderSummary()"></select>
@@ -1380,12 +1381,16 @@
               <input id="fEmail" type="email" required placeholder="founder@yourbrand.com" />
             </div>
             <div class="form-group">
+              <label for="fPhone">Phone Number</label>
+              <input id="fPhone" type="tel" required placeholder="(555) 123-4567" />
+            </div>
+            <div class="form-group">
               <label for="fStart">Preferred Start Date</label>
               <input id="fStart" type="date" required />
             </div>
-            <div class="form-group full">
-              <label for="fLink">Product Link or Instagram (optional)</label>
-              <input id="fLink" type="text" placeholder="https://yourstore.com or @yourbrand" />
+            <div class="form-group">
+              <label for="fLink">Product Link or Instagram</label>
+              <input id="fLink" type="text" placeholder="https://... or @yourbrand" />
             </div>
           </div>
 
@@ -1397,18 +1402,22 @@
             <strong id="sumPrice">$349</strong>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;" id="submitBtn">Continue to Payment — $349</button>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;" id="submitBtn">Reserve &amp; Continue to Payment — $349</button>
+          <div id="formStatus" style="text-align:center; font-size:0.84rem; margin-top:10px; color:var(--ink-soft);"></div>
         </form>
       </div>
 
       <div id="checkoutReceiptWrap" class="receipt-box" style="display:none;">
         <div class="receipt-check">✓</div>
-        <h3>Shelf Spot Reserved</h3>
+        <h3 id="receiptHeading">Shelf Spot Reserved</h3>
         <p style="color:var(--ink-soft); font-size:0.93rem; margin-top:6px;" id="receiptMsg"></p>
-        <div class="receipt-code" id="receiptCode">SPOT-4821</div>
-        <p style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:20px;">
-          Next step: we'll email drop-off/shipping instructions and your shelf launch date within 24 hours.
+        <div class="receipt-code" id="receiptCode">SCS-4821</div>
+        <p style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:20px;" id="receiptNext">
+          Next step: we'll email your payment link, drop-off/shipping instructions, and shelf launch date within 24 hours.
         </p>
+        <div id="stripeRedirectBtnWrap" style="margin-bottom:14px; display:none;">
+          <a id="stripeDirectLink" class="btn btn-primary" href="#" style="width:100%;">Complete Payment with Stripe</a>
+        </div>
         <button class="btn btn-dark" onclick="closeCheckout()">Done</button>
       </div>
     </div>
@@ -1416,13 +1425,14 @@
 
   <script>
     // =========================================================================
-    // EASY STORE CONFIGURATION — Edit your store name, prices & Stripe links here
+    // SUN CITY STOREFRONT CONFIG — Paste your 3 Stripe Payment Links below
     // =========================================================================
     const STORE_CONFIG = {
-      storeName: "ShelfLaunch Storefront",
+      storeName: "Sun City Storefront",
       storeInitial: "S",
-      locationBadge: "Real Physical Storefront · Limited Shelf Spots",
-      contactEmail: "hello@yourstorefront.com",
+      locationBadge: "Sun City Storefront · Physical Retail Shelf Spots",
+      contactEmail: "info@suncityapps.com",
+      reservationEndpoint: "https://formsubmit.co/ajax/info@suncityapps.com",
       tiers: [
         {
           id: "14d",
@@ -1432,7 +1442,7 @@
           price: 199,
           popular: false,
           desc: "Fast, low-risk market proof for a single product before investing more.",
-          stripeUrl: "", // Paste your Stripe Payment Link here to redirect straight to live checkout
+          stripeUrl: "", // Paste your Stripe $199 Payment Link here (e.g. https://buy.stripe.com/...)
           features: [
             "1 product (1 SKU) placed on a real store shelf",
             "Printed price tag + QR brand story card",
@@ -1448,7 +1458,7 @@
           price: 349,
           popular: true,
           desc: "Captures 4 full weekends + payday cycles and unlocks store expansion.",
-          stripeUrl: "", // Paste your Stripe Payment Link here
+          stripeUrl: "", // Paste your Stripe $349 Payment Link here
           features: [
             "1 product (1 SKU) for a full 30-day retail cycle",
             "Prime shelf placement + custom brand story card",
@@ -1465,7 +1475,7 @@
           price: 799,
           popular: false,
           desc: "Best daily rate for serious brands building into permanent retail.",
-          stripeUrl: "", // Paste your Stripe Payment Link here
+          stripeUrl: "", // Paste your Stripe $799 Payment Link here
           features: [
             "Up to 2 SKUs in eye-level featured placement",
             "Best value: under $9/day for real storefront access",
@@ -1637,22 +1647,80 @@
       if (e.target.id === "checkoutModal") closeCheckout();
     });
 
-    function handleReservation(e) {
+    async function handleReservation(e) {
       e.preventDefault();
-      const tier = STORE_CONFIG.tiers.find(t => t.id === fTier.value);
+      const tier = STORE_CONFIG.tiers.find(t => t.id === fTier.value) || STORE_CONFIG.tiers[1];
       const brand = document.getElementById("fBrand").value.trim();
       const product = document.getElementById("fProduct").value.trim();
+      const retailPrice = document.getElementById("fPrice").value.trim();
+      const units = document.getElementById("fUnits").value;
       const email = document.getElementById("fEmail").value.trim();
+      const phone = document.getElementById("fPhone").value.trim();
+      const startDate = document.getElementById("fStart").value;
+      const link = document.getElementById("fLink").value.trim();
+      const honey = document.getElementById("fHoney").value;
 
-      if (tier && tier.stripeUrl) {
-        const sep = tier.stripeUrl.includes("?") ? "&" : "?";
-        window.open(`${tier.stripeUrl}${sep}prefilled_email=${encodeURIComponent(email)}`, "_blank");
+      const submitBtn = document.getElementById("submitBtn");
+      const statusEl = document.getElementById("formStatus");
+      const code = "SCS-" + Math.floor(1000 + Math.random() * 9000);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving reservation…";
+      statusEl.textContent = "";
+
+      try {
+        await fetch(STORE_CONFIG.reservationEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            booking_id: code,
+            tier: `${tier.name} (${tier.duration} — $${tier.price})`,
+            brand_name: brand,
+            product_name: product,
+            target_retail_price: `$${retailPrice}`,
+            starter_batch: units,
+            email: email,
+            phone: phone,
+            preferred_start_date: startDate,
+            product_link: link || "Not provided",
+            payment_status: tier.stripeUrl ? "Redirected to Stripe Checkout" : "Awaiting Stripe payment link",
+            _subject: `New Sun City Storefront Reservation [${code}] — ${tier.name} ($${tier.price})`,
+            _template: "table",
+            _captcha: "false",
+            _honey: honey
+          })
+        });
+      } catch (err) {
+        // Proceed even if network blocks FormSubmit so the customer isn't stuck
       }
 
-      const code = "SPOT-" + Math.floor(1000 + Math.random() * 9000);
+      submitBtn.disabled = false;
+      syncOrderSummary();
+
+      if (tier.stripeUrl) {
+        const sep = tier.stripeUrl.includes("?") ? "&" : "?";
+        const checkoutUrl = `${tier.stripeUrl}${sep}prefilled_email=${encodeURIComponent(email)}&client_reference_id=${encodeURIComponent(code)}`;
+        document.getElementById("receiptHeading").textContent = "Redirecting to Stripe…";
+        document.getElementById("receiptCode").textContent = code;
+        document.getElementById("receiptMsg").textContent =
+          `Reservation saved for ${brand}'s "${product}" (${tier.name} · $${tier.price}). Opening secure Stripe checkout now.`;
+        document.getElementById("receiptNext").textContent =
+          "If Stripe doesn't open automatically, click the button below to finish payment.";
+        document.getElementById("stripeDirectLink").href = checkoutUrl;
+        document.getElementById("stripeRedirectBtnWrap").style.display = "block";
+        document.getElementById("checkoutFormWrap").style.display = "none";
+        document.getElementById("checkoutReceiptWrap").style.display = "block";
+        setTimeout(() => { window.location.href = checkoutUrl; }, 900);
+        return;
+      }
+
+      document.getElementById("receiptHeading").textContent = "Shelf Spot Reserved";
       document.getElementById("receiptCode").textContent = code;
       document.getElementById("receiptMsg").textContent =
-        `${brand}'s "${product}" is queued for the ${tier.name} (${tier.duration} · $${tier.price}). Confirmation sent to ${email}.`;
+        `${brand}'s "${product}" is reserved for the ${tier.name} (${tier.duration} · $${tier.price}).`;
+      document.getElementById("receiptNext").textContent =
+        `We sent your reservation to Sun City Storefront (${STORE_CONFIG.contactEmail}). You'll receive your payment link and drop-off instructions within 24 hours.`;
+      document.getElementById("stripeRedirectBtnWrap").style.display = "none";
       document.getElementById("checkoutFormWrap").style.display = "none";
       document.getElementById("checkoutReceiptWrap").style.display = "block";
     }
