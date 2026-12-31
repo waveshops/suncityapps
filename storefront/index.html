@@ -936,6 +936,167 @@
       font-weight: 700;
     }
 
+    /* Sample Seller Report Preview */
+    .report-shell {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: var(--shadow-lg);
+    }
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .report-title-wrap h3 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .report-meta {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .report-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .kpi-card span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .kpi-card strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      color: var(--ink);
+    }
+    .kpi-card strong.accent { color: var(--accent); }
+    .kpi-card strong.sage { color: var(--sage); }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .report-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .panel-head h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .panel-head span {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 195px;
+      padding-top: 18px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 10px;
+      flex: 1;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+    .bar-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .bar-rect {
+      width: 100%;
+      max-width: 44px;
+      border-radius: 10px 10px 4px 4px;
+      background: var(--ink);
+      transition: height 0.35s ease, background 0.2s ease;
+    }
+    .bar-rect.peak {
+      background: linear-gradient(180deg, #E26038 0%, #C44620 100%);
+    }
+    .chart-labels {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .sales-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .sales-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      padding: 0 6px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sales-table td {
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(22, 36, 30, 0.06);
+      font-weight: 600;
+    }
+    .sales-table tr:last-child td { border-bottom: none; }
+    .qty-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
     /* Video Ad Section */
     .video-showcase {
       background: var(--surface);
@@ -988,9 +1149,10 @@
     }
 
     @media (max-width: 920px) {
-      .hero-grid, .compare-grid, .pricing-grid, .unlock-grid, .audience-grid, .calc-box, .video-showcase {
+      .hero-grid, .compare-grid, .pricing-grid, .unlock-grid, .audience-grid, .calc-box, .video-showcase, .report-grid {
         grid-template-columns: 1fr;
       }
+      .report-kpis { grid-template-columns: repeat(2, 1fr); }
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
@@ -1011,6 +1173,7 @@
         <a href="#how-it-works">How It Works</a>
         <a href="#pricing">Pricing</a>
         <a href="#unlock-path">Unlock More Space</a>
+        <a href="#sample-report">Sample Report</a>
         <a href="#video-ad">Video Ad</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -1238,6 +1401,78 @@
       </div>
     </section>
 
+    <!-- Sample Seller Sales Report Preview -->
+    <section id="sample-report" style="background: var(--sand);">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Full Transparency</div>
+          <h2>See the exact sales report you get when your product sells</h2>
+          <p>Every sale is logged at the register with date, time, and quantity—so you see which days and hours convert best and know the moment you unlock more store space.</p>
+        </div>
+
+        <div class="report-shell">
+          <div class="report-top">
+            <div class="report-title-wrap">
+              <h3>Sample Seller Report · Cedar Soy Candle 8oz</h3>
+              <div class="report-meta">Sun City Storefront (California) · 30-Day Full Run · $35.00 Retail</div>
+            </div>
+            <div class="stage-tabs" role="tablist">
+              <button class="stage-tab active" onclick="renderSampleReport('all', this)">Full Week (16 sold)</button>
+              <button class="stage-tab" onclick="renderSampleReport('weekend', this)">Weekend Peak (11 sold)</button>
+            </div>
+          </div>
+
+          <div class="report-kpis">
+            <div class="kpi-card">
+              <span>Units Sold</span>
+              <strong id="rkUnits">16</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Gross Sales</span>
+              <strong id="rkGross">$560.00</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Your Payout (Net)</span>
+              <strong class="accent" id="rkNet">$539.10</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Unlock Status</span>
+              <strong class="sage" id="rkStatus">✓ Unlocked</strong>
+            </div>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-panel">
+              <div class="panel-head">
+                <h4>Units Sold by Day</h4>
+                <span>Peak traffic: Fri–Sun</span>
+              </div>
+              <div class="chart-bars" id="reportChartBars"></div>
+              <div class="chart-labels" id="reportChartLabels"></div>
+            </div>
+
+            <div class="report-panel">
+              <div class="panel-head">
+                <h4>Itemized Sales Log</h4>
+                <span>Date · Time · Qty</span>
+              </div>
+              <table class="sales-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Qty</th>
+                    <th style="text-align:right;">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="reportSalesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Who It's For -->
     <section style="padding-top: 10px;">
       <div class="container">
@@ -1277,7 +1512,7 @@
             </p>
             <div class="video-specs">
               <span class="spec-chip">1080 × 1920 (9:16)</span>
-              <span class="spec-chip">12s · 30 fps</span>
+              <span class="spec-chip">14.5s · 30 fps</span>
               <span class="spec-chip">Silent MP4</span>
             </div>
             <div class="video-actions">
@@ -1579,6 +1814,90 @@
       `).join("");
     }
     setPreviewStage(1);
+
+    // Sample Seller Sales Report Preview Data & Renderer
+    const SAMPLE_REPORT_DATA = {
+      all: {
+        units: "16",
+        gross: "$560.00",
+        net: "$539.10",
+        status: "✓ Unlocked",
+        bars: [
+          { day: "Mon", val: 1, peak: false },
+          { day: "Tue", val: 1, peak: false },
+          { day: "Wed", val: 1, peak: false },
+          { day: "Thu", val: 2, peak: false },
+          { day: "Fri", val: 3, peak: true },
+          { day: "Sat", val: 5, peak: true },
+          { day: "Sun", val: 3, peak: true }
+        ],
+        rows: [
+          { date: "Sat, May 16", time: "2:42 PM", qty: 2, total: "$70.00" },
+          { date: "Sat, May 16", time: "11:18 AM", qty: 1, total: "$35.00" },
+          { date: "Fri, May 15", time: "5:24 PM", qty: 2, total: "$70.00" },
+          { date: "Thu, May 14", time: "4:09 PM", qty: 2, total: "$70.00" },
+          { date: "Sun, May 10", time: "1:51 PM", qty: 3, total: "$105.00" },
+          { date: "Sat, May 9", time: "3:15 PM", qty: 2, total: "$70.00" }
+        ]
+      },
+      weekend: {
+        units: "11",
+        gross: "$385.00",
+        net: "$370.54",
+        status: "69% of sales",
+        bars: [
+          { day: "Mon", val: 0, peak: false },
+          { day: "Tue", val: 0, peak: false },
+          { day: "Wed", val: 0, peak: false },
+          { day: "Thu", val: 0, peak: false },
+          { day: "Fri", val: 3, peak: true },
+          { day: "Sat", val: 5, peak: true },
+          { day: "Sun", val: 3, peak: true }
+        ],
+        rows: [
+          { date: "Sat, May 16", time: "2:42 PM", qty: 2, total: "$70.00" },
+          { date: "Sat, May 16", time: "11:18 AM", qty: 1, total: "$35.00" },
+          { date: "Fri, May 15", time: "5:24 PM", qty: 2, total: "$70.00" },
+          { date: "Fri, May 15", time: "1:06 PM", qty: 1, total: "$35.00" },
+          { date: "Sun, May 10", time: "1:51 PM", qty: 3, total: "$105.00" },
+          { date: "Sat, May 9", time: "3:15 PM", qty: 2, total: "$70.00" }
+        ]
+      }
+    };
+
+    function renderSampleReport(mode, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".stage-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const d = SAMPLE_REPORT_DATA[mode];
+      document.getElementById("rkUnits").textContent = d.units;
+      document.getElementById("rkGross").textContent = d.gross;
+      document.getElementById("rkNet").textContent = d.net;
+      document.getElementById("rkStatus").textContent = d.status;
+
+      const maxVal = 5;
+      document.getElementById("reportChartBars").innerHTML = d.bars.map(b => {
+        const h = b.val === 0 ? 6 : Math.round((b.val / maxVal) * 145);
+        return `
+          <div class="bar-col">
+            <span class="bar-val">${b.val}</span>
+            <div class="bar-rect ${b.peak ? "peak" : ""}" style="height:${h}px; opacity:${b.val === 0 ? 0.2 : 1};"></div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("reportChartLabels").innerHTML = d.bars.map(b => `<span>${b.day}</span>`).join("");
+
+      document.getElementById("reportSalesBody").innerHTML = d.rows.map(r => `
+        <tr>
+          <td>${r.date}</td>
+          <td class="mono" style="font-size:0.8rem; color:var(--ink-soft);">${r.time}</td>
+          <td><span class="qty-badge">${r.qty} ${r.qty === 1 ? "unit" : "units"}</span></td>
+          <td class="mono" style="text-align:right;">${r.total}</td>
+        </tr>
+      `).join("");
+    }
+    renderSampleReport("all");
 
     // Break-even Calculator
     let activeCalcTier = STORE_CONFIG.tiers[0];
